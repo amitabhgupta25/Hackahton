@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIP Reality Check: what your goal will really cost</title>
+  <meta name="description" content="Enter a goal in today's money. See what it will cost after inflation, the monthly SIP that gets you there, and what waiting a few years does to that number.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232346d4'/%3E%3Cpath d='M7 22l6-7 5 4 7-10' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <span class="brand">SIP Reality Check</span>
+      <a href="#method">How it is calculated</a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="headline">
+        <h1 id="headline" aria-live="polite">Loading your numbers…</h1>
+        <p id="subline"></p>
+      </section>
+
+      <div class="grid">
+        <form id="form" class="panel" aria-labelledby="form-title" onsubmit="return false">
+          <h2 id="form-title">Your goal</h2>
+          <p class="hint">Pick a starting point, then change anything. Results update as you type.</p>
+          <div class="presets" id="presets" role="group" aria-label="Starting points"></div>
+          <div id="fields"></div>
+        </form>
+
+        <div class="results">
+          <section class="answer" aria-labelledby="answer-label">
+            <p class="label" id="answer-label">Start a monthly SIP of</p>
+            <p class="big" id="sip">–</p>
+            <p class="sub" id="sip-note"></p>
+            <div class="split" id="split" role="img" aria-label="Share of the final corpus that is your money versus market growth"></div>
+            <dl class="facts">
+              <div><dt><span class="dot put"></span>You put in</dt><dd id="f-invested">–</dd></div>
+              <div><dt><span class="dot grow"></span>Growth adds</dt><dd id="f-growth">–</dd></div>
+              <div><dt><span class="dot total"></span>Corpus at the end</dt><dd id="f-corpus">–</dd></div>
+            </dl>
+          </section>
+
+          <section class="panel" aria-labelledby="chart-title">
+            <h2 id="chart-title">Your money against the price of your goal</h2>
+            <div class="legend" aria-hidden="true">
+              <span><svg viewBox="0 0 28 10"><line x1="0" y1="5" x2="28" y2="5" stroke="#2346d4" stroke-width="3" stroke-linecap="round"/></svg>Your corpus</span>
+              <span><svg viewBox="0 0 28 10"><line x1="0" y1="5" x2="28" y2="5" stroke="#8794a8" stroke-width="2" stroke-linecap="round"/></svg>What you put in</span>
+              <span><svg viewBox="0 0 28 10"><line x1="0" y1="5" x2="28" y2="5" stroke="#b86c00" stroke-width="2.5" stroke-dasharray="5 4"/></svg>Price of the goal</span>
+            </div>
+            <svg id="chart" viewBox="0 0 640 320" role="img" aria-labelledby="chart-desc"></svg>
+            <p id="chart-desc" class="hint" style="margin:6px 0 0"></p>
+            <details>
+              <summary>See the year-by-year numbers</summary>
+              <div class="table-wrap">
+                <table>
+                  <caption class="hint" style="text-align:left;caption-side:top;padding:8px 0 0">Year-by-year corpus, amount invested and goal price.</caption>
+                  <thead><tr><th scope="col">Year</th><th scope="col">You put in</th><th scope="col">Corpus</th><th scope="col">Goal price</th></tr></thead>
+                  <tbody id="year-rows"></tbody>
+                </table>
+              </div>
+            </details>
+          </section>
+        </div>
+      </div>
+
+      <section class="panel section" aria-labelledby="delay-title">
+        <h2 id="delay-title">What waiting costs</h2>
+        <p class="lead" id="delay-lead"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">If you start</th><th scope="col">Monthly SIP needed</th><th scope="col">Extra every month</th></tr></thead>
+            <tbody id="delay-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel section method" id="method" aria-labelledby="method-title">
+        <h2 id="method-title">How it is calculated</h2>
+        <div class="cols">
+          <ul>
+            <li><strong>Goal price later</strong>: <code>goal × (1 + inflation)<sup>years</sup></code>. Prices rise, so the same goal costs more on the day you need it.</li>
+            <li><strong>Your existing savings</strong> are grown at the expected return for the same number of years and subtracted from that price.</li>
+            <li><strong>The gap</strong> is what the SIP has to build. It is divided by the corpus that a ₹1 monthly SIP would reach, which gives the SIP amount.</li>
+          </ul>
+          <ul>
+            <li>The yearly return is converted to a monthly rate with <code>(1 + R)<sup>1/12</sup> − 1</code>.</li>
+            <li>Each instalment is paid at the start of the month. A yearly step-up raises the SIP by a fixed percentage every 12 months.</li>
+            <li><strong>Waiting</strong> keeps the goal date fixed and shortens the time the SIP has to grow, so the SIP must be larger.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Illustration only, not investment advice. Returns and inflation are assumptions you choose, and real markets do not grow in a straight line. Nothing here is a promise of any return.
+    </footer>
+  </div>
+
+  <script src="planner.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
